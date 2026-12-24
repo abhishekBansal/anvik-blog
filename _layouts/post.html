@@ -1,14 +1,21 @@
 ---
 layout: default
 ---
+{% assign words = content | strip_html | number_of_words %}
 <article class="post">
   <header class="post-head">
-    <p class="eyebrow"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time></p>
+    <p class="eyebrow"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time> · {{ words | divided_by: 200 | at_least: 1 }} min read</p>
     <h1>{{ page.title }}</h1>
     <p class="lede">{{ page.description }}</p>
   </header>
   <div class="prose">
 {{ content }}
   </div>
-  <p class="back"><a href="{{ '/' | relative_url }}">← All posts</a></p>
 </article>
+<section class="wrap section" aria-labelledby="apps-title">
+  <div class="section-head">
+    <h2 id="apps-title">Made by <em>our studio</em></h2>
+    <a class="link" href="{{ '/' | relative_url }}">← All posts</a>
+  </div>
+  {% include app-cards.html %}
+</section>

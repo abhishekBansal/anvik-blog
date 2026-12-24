@@ -1,6 +1,6 @@
 title: Anvik Studio Blog
-tagline: Notes from building small software
-description: Tests, tools and lessons from Anvik Studio, an independent development studio.
+tagline: Experiments that make life easier and more fun
+description: An AI-native studio running experiments that make life easier and more fun.
 url: https://blog.anvik.studio
 baseurl: ""
 permalink: /:title/
@@ -27,4 +27,6 @@ plugins:
 defaults:
   - scope: { path: "", type: posts }
     values: { layout: post }
+  - scope: { path: "", type: pages }
+    values: { image: /assets/images/og.png }
 exclude: [README.md, Gemfile, Gemfile.lock, vendor]

@@ -10,31 +10,57 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="header">
-    <a class="brand" href="{{ '/' | relative_url }}">
-      <img src="{{ '/assets/images/logo.svg' | relative_url }}" alt="" width="36" height="36">
-      <span>anvik<span class="muted">.studio / blog</span></span>
-    </a>
-    <nav class="nav" aria-label="Main">
-      <a href="https://anvik.studio/#products">Products</a>
-      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-    </nav>
+    <div class="wrap">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <img src="{{ '/assets/images/logo.svg' | relative_url }}" alt="" width="36" height="36">
+        <span>anvik<span class="muted">.studio / blog</span></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="https://fluxwall.anvik.studio">FluxWall</a>
+        <a href="https://chessquest.anvik.studio">Chess Quest</a>
+        <a class="nav-cta" href="https://anvik.studio">Studio</a>
+      </nav>
+    </div>
   </header>
   <main id="main">
 {{ content }}
   </main>
   <footer class="footer">
-    <span>© {{ site.time | date: "%Y" }} <a href="https://anvik.studio">anvik.studio</a>, an independent development studio</span>
-    <nav aria-label="Footer">
-      <a href="https://x.com/studioanvik">X</a>
-      <a href="https://www.youtube.com/channel/UCIy9AJ73pgPz4VBsoAbcw6Q">YouTube</a>
-      <a href="https://instagram.com/studioanvik">Instagram</a>
-      <a href="mailto:hello@anvik.studio">hello@anvik.studio</a>
-    </nav>
+    <div class="wrap">
+      <div class="footer-about">
+        <a class="brand" href="https://anvik.studio">
+          <img src="{{ '/assets/images/logo.svg' | relative_url }}" alt="" width="36" height="36">
+          <span>anvik<span class="muted">.studio</span></span>
+        </a>
+        <p>{{ site.description }}</p>
+        <a class="link" href="mailto:hello@anvik.studio">hello@anvik.studio</a>
+      </div>
+      <nav aria-label="Apps">
+        <h2>Apps</h2>
+        {% for app in site.data.apps %}<a href="{{ app.url }}">{{ app.name }}</a>
+        {% endfor %}
+      </nav>
+      <nav aria-label="Studio">
+        <h2>Studio</h2>
+        <a href="https://anvik.studio">Home</a>
+        <a href="https://anvik.studio/#products">Products</a>
+        <a href="https://anvik.studio/#principles">Principles</a>
+        <a href="https://anvik.studio/privacy/">Privacy</a>
+      </nav>
+      <nav aria-label="Follow">
+        <h2>Follow</h2>
+        <a href="https://x.com/studioanvik">X</a>
+        <a href="https://www.youtube.com/channel/UCIy9AJ73pgPz4VBsoAbcw6Q">YouTube</a>
+        <a href="https://instagram.com/studioanvik">Instagram</a>
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      </nav>
+      <p class="copyright">© {{ site.time | date: "%Y" }} anvik.studio</p>
+    </div>
   </footer>
 </body>
 </html>

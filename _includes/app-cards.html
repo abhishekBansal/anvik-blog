@@ -1,0 +1,18 @@
+<ul class="apps">
+{% for app in site.data.apps %}{% if app.image %}
+  <li>
+    <a class="app" href="{{ app.url }}" style="--accent: {{ app.accent }}">
+      <img class="app-shot" src="{{ app.image | relative_url }}" alt="{{ app.alt }}" width="1040" height="560" loading="lazy">
+      <span class="app-body">
+        <img class="app-icon" src="{{ app.icon | relative_url }}" alt="" width="48" height="48">
+        <span>
+          <strong>{{ app.name }}</strong>
+          <small>{{ app.kind }}</small>
+        </span>
+      </span>
+      <span class="app-text">{{ app.text }}</span>
+      <span class="app-go">Visit {{ app.name }} <span aria-hidden="true">→</span></span>
+    </a>
+  </li>
+{% endif %}{% endfor %}
+</ul>

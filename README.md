@@ -18,6 +18,10 @@ The site behind [blog.anvik.studio](https://blog.anvik.studio). GitHub Pages bui
 3. Put its pictures in `assets/images/<post>/`.
 4. Push to `main`. The post is live about a minute later.
 
+# Change the apps shown
+
+Edit `_data/apps.yml`. It feeds the home page, the cards under each post and the footer.
+
 # Preview
 
 ```bash

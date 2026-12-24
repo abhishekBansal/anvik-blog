@@ -1,0 +1,33 @@
+# Shown on the home page, under each post and in the footer.
+# Apps with an image get a large card.
+- name: FluxWall
+  url: https://fluxwall.anvik.studio
+  kind: Live wallpapers for Android
+  text: Wallpapers drawn on your phone as you watch. Touch them, tilt them and make them yours.
+  icon: /assets/images/apps/fluxwall-icon.webp
+  image: /assets/images/apps/fluxwall.webp
+  alt: Four FluxWall live wallpapers side by side
+  accent: "#6BF2AE"
+- name: Chess Quest 3D
+  url: https://chessquest.anvik.studio
+  kind: Learn chess on Android
+  text: 400 puzzle levels, 10 offline bots and collectible 3D armies. Made for ages 5 and up.
+  icon: /assets/images/apps/chessquest-icon.webp
+  image: /assets/images/apps/chessquest.webp
+  alt: A Chess Quest 3D board with dinosaur pieces
+  accent: "#FACC15"
+- name: TinyPause
+  url: https://tinypause.anvik.studio
+  kind: A gentle pause before distracting sites
+  icon: /assets/images/apps/tinypause-icon.webp
+  accent: "#34D399"
+- name: Dainik Panchang
+  url: https://panchang.anvik.studio
+  kind: A Hindu calendar made for our parents
+  icon: /assets/images/apps/panchang-icon.webp
+  accent: "#F97316"
+- name: DevTools
+  url: https://devtools.anvik.studio
+  kind: Everyday developer utilities
+  icon: /assets/images/apps/devtools-icon.svg
+  accent: "#38BDF8"
