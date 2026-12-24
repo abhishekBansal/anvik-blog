@@ -87,14 +87,6 @@ All 41 videos came out at exactly the same length. We compared more than 5,000 f
 - **There's no quality setting for MP4.** vork writes at a fixed 12 Mbit/s. We have it write images and encode those ourselves, which gives smaller files. If you're happy with its own encoder, the 23.5 second short takes 3.4 seconds instead of 7.7.
 - **It's young.** We've pinned the exact version and will compare our templates again before moving to a newer one.
 
-## Should you try it?
+## Conclusion
 
-- **If you render a lot of 2D video on an NVIDIA card,** yes. That's where it gave us real time back.
-- **If you render a few videos a month in Remotion,** probably not yet. The rewrite will cost more than you save, and Remotion's live preview is hard to give up.
-- **If you're hoping to leave Blender,** not for this kind of work. It's worth checking again in a few months.
-
-## The small print
-
-These are our scenes on one machine, so your numbers will differ. The 3D result rests on a single shot. The flask was a separate, smaller render in Blender 5.3.1. The batch of 41 ran three videos at once, and Remotion had four Chrome tabs for each. For FluxWall we capture lossless PNG frames in Remotion, and JPEG would be quicker. Chrome was drawing on the processor's built-in graphics; moving it to the NVIDIA card made an earlier edit about 7% faster. The Remotion time for the single short uses eight tabs, the quickest setting we found. We have no connection to the vork, Blender or Remotion teams.
-
-Happy to answer questions at [hello@anvik.studio](mailto:hello@anvik.studio).
+For 2D videos, vork is now our default. For 3D, we're staying with Blender. These are our own scenes on one machine, so your numbers will differ.
