@@ -1,0 +1,30 @@
+title: Anvik Studio Blog
+tagline: Notes from building small software
+description: Tests, tools and lessons from Anvik Studio, an independent development studio.
+url: https://blog.anvik.studio
+baseurl: ""
+permalink: /:title/
+lang: en
+timezone: Asia/Kolkata
+author:
+  name: Anvik Studio
+  twitter: studioanvik
+  url: https://anvik.studio
+logo: /assets/images/logo.svg
+twitter:
+  username: studioanvik
+  card: summary_large_image
+social:
+  name: Anvik Studio
+  links:
+    - https://x.com/studioanvik
+    - https://instagram.com/studioanvik
+    - https://www.youtube.com/channel/UCIy9AJ73pgPz4VBsoAbcw6Q
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+exclude: [README.md, Gemfile, Gemfile.lock, vendor]
