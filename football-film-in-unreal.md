@@ -10,7 +10,7 @@ title: "We made rendering fast. It wasn't what made our videos slow."
 description: We moved a football film from Blender to Unreal Engine. Frames got fast, but the waiting moved to cloth, export and scene preparation, and to faults we found too late.
 ---
 
-> **Draft for review.** This page is not listed on the blog yet. The preparation measurements are still to come, and their place is marked below.
+> **Draft for review.** This page is not listed on the blog yet. It still needs a cover picture and a final yes.
 
 We've been building a small football film: 64.5 seconds, upright for Shorts and Reels, about Maradona's run against England in 1986. It has a full stadium at noon, simulated shirts, a generated commentator, a crowd and music. It's made on one workstation with an RTX 5070 Ti.
 
@@ -79,7 +79,27 @@ The other two hours were not all waiting for the machine. They include finding t
 
 We also have no timed run of a complete film in Blender, so we can't give a before and after for the whole job. What we can say is that a round of small corrections still takes hours, and that isn't the improvement we wanted.
 
-**[GAP: preparation measurements to come. Time for cloth, export, import and scene building, each measured separately on the same change, and the time jobs spend waiting in the queue.]**
+So we timed one small change from start to finish. One player moves differently in one shot of 80 frames, in a film that is otherwise done:
+
+<div class="table" markdown="1">
+
+| Step | Time |
+| :--- | ---: |
+| Check the poses | 25 s |
+| Simulate his clothes | 77 s |
+| Export the players | 10 min |
+| Pack and check the files | 84 s |
+| Import and build in Unreal | 103 s |
+| First test picture | 73 s |
+| Render the shot | 93 s |
+| Join, titles and sound | about 65 s |
+| **Total** | **18.7 min** |
+
+</div>
+
+The export stands out. It wrote all 16 players again, although only one had changed, and the files of the other 15 came out identical. About 10 minutes of the 18.7 were wasted.
+
+For a whole film of this size, built with nothing stored, we added up the measured and logged steps. It comes to about 1 hour and 55 minutes of machine time, possibly 2 hours and 20. Export and cloth take about half of that. Designing the movement comes on top.
 
 ## The faults came last
 
@@ -136,8 +156,8 @@ That's promising, but it isn't proof. We built the preview after this film was f
 
 ## What we still have not solved
 
-- **Preparation is still slow.** We want a change to one player to redo only that player, and test pictures to stop waiting behind exports. Neither is done.
-- **We optimised before we measured the whole job.** We knew the time of every frame to a hundredth of a second. We're only now timing cloth, export and import in the same way.
+- **Preparation is still slow.** We now know where the time goes, but we haven't fixed it. By our estimate, a small change could drop from about 19 minutes to 6. A whole new film would still take more than an hour.
+- **We optimised before we measured the whole job.** We knew the time of every frame to a hundredth of a second long before we timed cloth, export and import.
 - **We don't know the real turnaround for a new film.** Much of the work on this one was building tools that we can use again. The next film will show how much that saves.
 - **Small faults remain.** One shirt rides up during a slide, and for a few frames a thigh cuts through a pair of shorts.
 
